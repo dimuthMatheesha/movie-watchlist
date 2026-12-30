@@ -21,17 +21,22 @@ function HomePage() {
 
 
   useEffect(() => {
-    getMovies()
-      .then((data) => {
-        setMovies(data);
-      })
-      .catch(() => {
-        setError("Failed to load movies.");
-      })
-      .finally(() => {
-        setLoading(false);
-      });
-  }, []);
+  if (movies.length > 0) {
+    setLoading(false);
+    return;
+  }
+
+  getMovies()
+    .then((data) => {
+      setMovies(data);
+    })
+    .catch(() => {
+      setError("Failed to load movies.");
+    })
+    .finally(() => {
+      setLoading(false);
+    });
+}, [movies.length, setMovies]);
 
   if (loading) {
     return <p>Loading movies...</p>;

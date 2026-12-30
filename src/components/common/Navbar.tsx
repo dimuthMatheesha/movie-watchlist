@@ -9,6 +9,8 @@ function Navbar() {
       <Link to="/favorites">Favorites</Link>
 
       <Link to="/about">About</Link>
+
+      <Link to="/add-movie">Add Movie</Link>
     </nav>
   );
 }

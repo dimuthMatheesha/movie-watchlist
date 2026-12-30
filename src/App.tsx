@@ -6,6 +6,7 @@ import "./App.css";
 import MovieList from "./components/movie/MovieList";
 import { useMovieStore } from "./store/movieStore";
 import MovieDetailsPage from "./pages/MovieDetailsPage";
+import AddMoviePage from "./pages/AddMoviePage";
 
 function FavoritesPage() {
   const movies = useMovieStore((state) => state.movies);
@@ -41,6 +42,7 @@ function App() {
         <Route path="/favorites" element={<FavoritesPage />} />
         <Route path="/about" element={<AboutPage />} />
         <Route path="/movies/:id" element={<MovieDetailsPage />} />
+        <Route path="/add-movie" element={<AddMoviePage />} />
       </Routes>
     </BrowserRouter>
   );
