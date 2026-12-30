@@ -8,6 +8,8 @@ function HomePage() {
   const [movies, setMovies] = useState<Movie[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [searchTerm, setSearchTerm] = useState("");
+
 
   useEffect(() => {
     getMovies()
@@ -34,10 +36,24 @@ function HomePage() {
     return <p>No movies available.</p>;
   }
 
+
+const filteredMovies = movies.filter((movie) =>
+  movie.title.toLowerCase().includes(searchTerm.toLowerCase())
+);
+
+
   return (
     <div>
       <h1>Movie Watchlist</h1>
-      <MovieList movies={movies} />
+
+    <input
+        type="text"
+        placeholder="Search movies..."
+        value={searchTerm}
+        onChange={(event) => setSearchTerm(event.target.value)}
+    />
+
+      <MovieList movies={filteredMovies} />
     </div>
   );
 }
