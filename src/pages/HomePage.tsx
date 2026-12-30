@@ -3,10 +3,13 @@ import { useEffect, useState } from "react";
 import type { Movie } from "../types/Movie";
 import { getMovies } from "../services/movieService";
 import MovieList from "../components/movie/MovieList";
+import { useMovieStore } from "../store/movieStore";
 
 function HomePage() {
 
-    const [movies, setMovies] = useState<Movie[]>([]);
+    const movies = useMovieStore((state) => state.movies);
+    const setMovies = useMovieStore((state) => state.setMovies);
+    const toggleFavorite = useMovieStore((state) => state.toggleFavorite);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
     const [searchTerm, setSearchTerm] = useState("");
@@ -47,13 +50,7 @@ const genres = ["All", "Action", "Adventure", "Drama", "Fantasy", "Sci-Fi", "Hor
 
 
 const handleToggleFavorite = (movieId: number) => {
-  setMovies((currentMovies) =>
-    currentMovies.map((movie) =>
-      movie.id === movieId
-        ? { ...movie, isFavorite: !movie.isFavorite }
-        : movie
-    )
-  );
+  toggleFavorite(movieId);
 };
 
 

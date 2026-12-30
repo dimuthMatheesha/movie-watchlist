@@ -3,9 +3,28 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import HomePage from "./pages/HomePage";
 import Navbar from "./components/common/Navbar";
 import "./App.css";
+import MovieList from "./components/movie/MovieList";
+import { useMovieStore } from "./store/movieStore";
 
 function FavoritesPage() {
-  return <h1>Favorite Movies</h1>;
+  const movies = useMovieStore((state) => state.movies);
+
+  const favoriteMovies = movies.filter(
+    (movie) => movie.isFavorite
+  );
+
+  return (
+    <div>
+      <h1>Favorite Movies</h1>
+
+      <MovieList
+        movies={favoriteMovies}
+        onToggleFavorite={(movieId) =>
+          useMovieStore.getState().toggleFavorite(movieId)
+        }
+      />
+    </div>
+  );
 }
 
 function AboutPage() {
