@@ -12,6 +12,9 @@ function HomePage() {
     const [searchTerm, setSearchTerm] = useState("");
     const [selectedGenre, setSelectedGenre] = useState("All");
 
+    const [showFavoritesOnly, setShowFavoritesOnly] = useState(false);
+
+
 
 
   useEffect(() => {
@@ -57,6 +60,7 @@ const handleToggleFavorite = (movieId: number) => {
 
 
 
+
 const filteredMovies = movies.filter((movie) => {
   const matchesSearch = movie.title
     .toLowerCase()
@@ -65,8 +69,12 @@ const filteredMovies = movies.filter((movie) => {
   const matchesGenre =
     selectedGenre === "All" || movie.genre.includes(selectedGenre);
 
-  return matchesSearch && matchesGenre;
+  const matchesFavorite =
+    !showFavoritesOnly || movie.isFavorite;
+
+  return matchesSearch && matchesGenre && matchesFavorite;
 });
+
 
 
   return (
@@ -89,7 +97,12 @@ const filteredMovies = movies.filter((movie) => {
         {genre}
         </option>
         ))}
+
     </select>
+
+    <button onClick={() => setShowFavoritesOnly(!showFavoritesOnly)}>
+            {showFavoritesOnly ? "Show All Movies" : "Show Favorites"}
+        </button>
 
 
       
