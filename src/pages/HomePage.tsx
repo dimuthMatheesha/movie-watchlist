@@ -5,10 +5,13 @@ import { getMovies } from "../services/movieService";
 import MovieList from "../components/movie/MovieList";
 
 function HomePage() {
-  const [movies, setMovies] = useState<Movie[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState("");
-  const [searchTerm, setSearchTerm] = useState("");
+
+    const [movies, setMovies] = useState<Movie[]>([]);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState("");
+    const [searchTerm, setSearchTerm] = useState("");
+    const [selectedGenre, setSelectedGenre] = useState("All");
+
 
 
   useEffect(() => {
@@ -37,9 +40,21 @@ function HomePage() {
   }
 
 
-const filteredMovies = movies.filter((movie) =>
-  movie.title.toLowerCase().includes(searchTerm.toLowerCase())
-);
+const genres = ["All", "Action", "Adventure", "Drama", "Fantasy", "Sci-Fi", "Horror"];
+
+
+
+
+const filteredMovies = movies.filter((movie) => {
+  const matchesSearch = movie.title
+    .toLowerCase()
+    .includes(searchTerm.toLowerCase());
+
+  const matchesGenre =
+    selectedGenre === "All" || movie.genre.includes(selectedGenre);
+
+  return matchesSearch && matchesGenre;
+});
 
 
   return (
@@ -52,6 +67,18 @@ const filteredMovies = movies.filter((movie) =>
         value={searchTerm}
         onChange={(event) => setSearchTerm(event.target.value)}
     />
+
+    <select
+        value={selectedGenre}
+        onChange={(event) => setSelectedGenre(event.target.value)}
+>
+        {genres.map((genre) => (
+        <option key={genre} value={genre}>
+        {genre}
+        </option>
+        ))}
+    </select>
+
 
       <MovieList movies={filteredMovies} />
     </div>
