@@ -3,9 +3,10 @@ import type { Movie } from "../../types/Movie";
 
 interface MovieCardProps {
   movie: Movie;
+  onToggleFavorite: (movieId: number) => void;
 }
 
-function MovieCard({ movie }: MovieCardProps) {
+function MovieCard({ movie, onToggleFavorite }: MovieCardProps) {
   return (
     <div className="movie-card">
       <h3>{movie.title}</h3>
@@ -17,6 +18,10 @@ function MovieCard({ movie }: MovieCardProps) {
       <p>Rating: {movie.rating}</p>
 
       <p>Genre: {movie.genre.join(", ")}</p>
+
+      <button onClick={() => onToggleFavorite(movie.id)}>
+        {movie.isFavorite ? "Remove Favorite" : "Add Favorite"}
+      </button>
     </div>
   );
 }

@@ -43,6 +43,18 @@ function HomePage() {
 const genres = ["All", "Action", "Adventure", "Drama", "Fantasy", "Sci-Fi", "Horror"];
 
 
+const handleToggleFavorite = (movieId: number) => {
+  setMovies((currentMovies) =>
+    currentMovies.map((movie) =>
+      movie.id === movieId
+        ? { ...movie, isFavorite: !movie.isFavorite }
+        : movie
+    )
+  );
+};
+
+
+
 
 
 const filteredMovies = movies.filter((movie) => {
@@ -80,7 +92,12 @@ const filteredMovies = movies.filter((movie) => {
     </select>
 
 
-      <MovieList movies={filteredMovies} />
+      
+<MovieList
+  movies={filteredMovies}
+  onToggleFavorite={handleToggleFavorite}
+/>
+
     </div>
   );
 }
