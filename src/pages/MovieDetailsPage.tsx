@@ -1,0 +1,29 @@
+import { useParams } from "react-router-dom";
+import { useMovieStore } from "../store/movieStore";
+
+function MovieDetailsPage() {
+  const { id } = useParams();
+
+  const movies = useMovieStore((state) => state.movies);
+
+  const movie = movies.find(
+    (item) => item.id === Number(id)
+  );
+
+  if (!movie) {
+    return <p>Movie not found.</p>;
+  }
+
+  return (
+    <div>
+      <h1>{movie.title}</h1>
+
+      <p><strong>Director:</strong> {movie.director}</p>
+      <p><strong>Year:</strong> {movie.year}</p>
+      <p><strong>Rating:</strong> {movie.rating}</p>
+      <p><strong>Genre:</strong> {movie.genre.join(", ")}</p>
+    </div>
+  );
+}
+
+export default MovieDetailsPage;

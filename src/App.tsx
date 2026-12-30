@@ -5,6 +5,7 @@ import Navbar from "./components/common/Navbar";
 import "./App.css";
 import MovieList from "./components/movie/MovieList";
 import { useMovieStore } from "./store/movieStore";
+import MovieDetailsPage from "./pages/MovieDetailsPage";
 
 function FavoritesPage() {
   const movies = useMovieStore((state) => state.movies);
@@ -39,6 +40,7 @@ function App() {
         <Route path="/" element={<HomePage />} />
         <Route path="/favorites" element={<FavoritesPage />} />
         <Route path="/about" element={<AboutPage />} />
+        <Route path="/movies/:id" element={<MovieDetailsPage />} />
       </Routes>
     </BrowserRouter>
   );

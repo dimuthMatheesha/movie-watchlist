@@ -1,5 +1,5 @@
-
 import type { Movie } from "../../types/Movie";
+import { Link } from "react-router-dom";
 
 interface MovieCardProps {
   movie: Movie;
@@ -9,7 +9,11 @@ interface MovieCardProps {
 function MovieCard({ movie, onToggleFavorite }: MovieCardProps) {
   return (
     <div className="movie-card">
-      <h3>{movie.title}</h3>
+      <h3>
+        <Link to={`/movies/${movie.id}`}>
+          {movie.title}
+        </Link>
+      </h3>
 
       <p>Director: {movie.director}</p>
 
