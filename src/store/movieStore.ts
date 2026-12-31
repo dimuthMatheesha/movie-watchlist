@@ -6,6 +6,7 @@ interface MovieStore {
   setMovies: (movies: Movie[]) => void;
   toggleFavorite: (movieId: number) => void;
   addMovie: (movie: Movie) => void;
+  updateMovie: (movie: Movie) => void;
 }
 
 export const useMovieStore = create<MovieStore>((set) => ({
@@ -26,4 +27,12 @@ export const useMovieStore = create<MovieStore>((set) => ({
     set((state) => ({
       movies: [...state.movies, newMovie],
     })),
+    updateMovie: (updatedMovie) =>
+  set((state) => ({
+    movies: state.movies.map((movie) =>
+      movie.id === updatedMovie.id
+        ? updatedMovie
+        : movie
+    ),
+  })),
 }));

@@ -1,5 +1,6 @@
 import { useParams } from "react-router-dom";
 import { useMovieStore } from "../store/movieStore";
+import { Link } from "react-router-dom";
 
 function MovieDetailsPage() {
   const { id } = useParams();
@@ -22,7 +23,11 @@ function MovieDetailsPage() {
       <p><strong>Year:</strong> {movie.year}</p>
       <p><strong>Rating:</strong> {movie.rating}</p>
       <p><strong>Genre:</strong> {movie.genre.join(", ")}</p>
+    <Link to={`/edit-movie/${movie.id}`}>
+        <button>Edit Movie</button>
+    </Link>
     </div>
+    
   );
 }
 
