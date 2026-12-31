@@ -7,6 +7,7 @@ interface MovieStore {
   toggleFavorite: (movieId: number) => void;
   addMovie: (movie: Movie) => void;
   updateMovie: (movie: Movie) => void;
+  deleteMovie: (movieId: number) => void;
 }
 
 export const useMovieStore = create<MovieStore>((set) => ({
@@ -23,16 +24,25 @@ export const useMovieStore = create<MovieStore>((set) => ({
       ),
     })),
 
-  addMovie: (newMovie) =>
-    set((state) => ({
-      movies: [...state.movies, newMovie],
+    addMovie: (newMovie) =>
+        set((state) => ({
+        movies: [...state.movies, newMovie],
     })),
+
     updateMovie: (updatedMovie) =>
-  set((state) => ({
-    movies: state.movies.map((movie) =>
-      movie.id === updatedMovie.id
+        set((state) => ({
+        movies: state.movies.map((movie) =>
+        movie.id === updatedMovie.id
         ? updatedMovie
         : movie
-    ),
-  })),
+        ),
+    })),
+
+    deleteMovie: (movieId) =>
+        set((state) => ({
+        movies: state.movies.filter(
+        (movie) => movie.id !== movieId
+        ),
+    })),
+
 }));
